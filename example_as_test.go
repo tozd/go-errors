@@ -20,7 +20,7 @@ func (e MyError) Code() int {
 }
 
 var (
-	ErrBadRequest = &MyError{400, "error"}
+	ErrBadRequest = &MyError{400, "error"} //nolint:goconst
 	ErrNotFound   = &MyError{404, "not found"}
 )
 

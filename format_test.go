@@ -1945,9 +1945,9 @@ func TestFormatWrapWith(t *testing.T) {
 }
 
 type testStructJoined struct {
-	msg     string  `exhaustruct:"optional"`
-	cause   error   `exhaustruct:"optional"`
-	parents []error `exhaustruct:"optional"`
+	msg     string  //exhaustruct:optional
+	cause   error   //exhaustruct:optional
+	parents []error //exhaustruct:optional
 }
 
 func (e *testStructJoined) Error() string {

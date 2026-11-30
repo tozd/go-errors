@@ -167,7 +167,7 @@ type placeholderStack []placeholderFrame
 
 func (s placeholderStack) Format(st fmt.State, verb rune) {
 	for _, f := range s {
-		frame{ //nolint:exhaustruct
+		frame{ //nolint:exhaustruct_v5
 			Function: f.Name,
 			Line:     f.Line,
 			File:     f.File,
@@ -176,7 +176,7 @@ func (s placeholderStack) Format(st fmt.State, verb rune) {
 	}
 }
 
-type placeholderError struct {
+type placeholderError struct { //nolint:recvcheck
 	msg     string
 	stack   placeholderStack
 	details map[string]interface{}
@@ -205,7 +205,7 @@ func (e *placeholderError) Details() map[string]interface{} {
 	return e.details
 }
 
-type placeholderCauseError struct {
+type placeholderCauseError struct { //nolint:recvcheck
 	msg     string
 	stack   placeholderStack
 	details map[string]interface{}
@@ -243,7 +243,7 @@ func (e *placeholderCauseError) Cause() error {
 	return e.cause
 }
 
-type placeholderJoinedError struct {
+type placeholderJoinedError struct { //nolint:recvcheck
 	msg     string
 	stack   placeholderStack
 	details map[string]interface{}
@@ -277,7 +277,7 @@ func (e *placeholderJoinedError) Unwrap() []error {
 	return e.errs
 }
 
-type placeholderJoinedCauseError struct {
+type placeholderJoinedCauseError struct { //nolint:recvcheck
 	msg     string
 	stack   placeholderStack
 	details map[string]interface{}

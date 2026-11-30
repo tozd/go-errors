@@ -60,7 +60,7 @@ func jsonEqual(t *testing.T, expected string, actual string, msgAndArgs ...inter
 type testValueReceiverError struct{}
 
 func (e testValueReceiverError) Error() string {
-	return "error"
+	return "error" //nolint:goconst
 }
 
 func TestJSON(t *testing.T) {
@@ -74,10 +74,10 @@ func TestJSON(t *testing.T) {
 		want string
 	}{{
 		errors.New("error"),
-		`{"error":"error","stack":[]}`,
+		`{"error":"error","stack":[]}`, //nolint:goconst
 	}, {
 		errors.Errorf("error: %w", errors.Base("foobar")),
-		`{"error":"error: foobar","stack":[]}`,
+		`{"error":"error: foobar","stack":[]}`, //nolint:goconst
 	}, {
 		errors.Errorf("error: %w", errors.New("foobar")),
 		`{"error":"error: foobar","stack":[]}`,
@@ -101,7 +101,7 @@ func TestJSON(t *testing.T) {
 		`{"error":"error: foobar","stack":[]}`,
 	}, {
 		errors.Wrap(errors.Base("foobar"), "error"),
-		`{"error":"error","stack":[],"cause":{"error":"foobar"}}`,
+		`{"error":"error","stack":[],"cause":{"error":"foobar"}}`, //nolint:goconst
 	}, {
 		errors.Wrap(errors.New("foobar"), "error"),
 		`{"error":"error","stack":[],"cause":{"error":"foobar","stack":[]}}`,
@@ -157,19 +157,19 @@ func TestJSON(t *testing.T) {
 		&testStructJoined{},
 		`{}`,
 	}, {
-		&testStructJoined{msg: "test"},
+		&testStructJoined{msg: "test"}, //nolint:goconst
 		`{"error":"test"}`,
 	}, {
-		&testStructJoined{msg: "test1", cause: testErr},
+		&testStructJoined{msg: "test1", cause: testErr}, //nolint:goconst
 		`{"cause":{"error":"test2"},"error":"test1"}`,
 	}, {
 		&testStructJoined{msg: "test1", cause: testErr, parents: []error{testErr}},
 		`{"cause":{"error":"test2"},"error":"test1"}`,
 	}, {
-		&testStructJoined{msg: "test1", cause: testErr, parents: []error{testErr, &testStructJoined{msg: "test3"}}},
+		&testStructJoined{msg: "test1", cause: testErr, parents: []error{testErr, &testStructJoined{msg: "test3"}}}, //nolint:goconst
 		`{"cause":{"error":"test2"},"error":"test1","errors":[{"error":"test3"}]}`,
 	}, {
-		&testStructJoined{msg: "test1", cause: testErr, parents: []error{testErr, &testStructJoined{msg: "test3"}, &testStructJoined{msg: "test4"}}},
+		&testStructJoined{msg: "test1", cause: testErr, parents: []error{testErr, &testStructJoined{msg: "test3"}, &testStructJoined{msg: "test4"}}}, //nolint:goconst
 		`{"cause":{"error":"test2"},"error":"test1","errors":[{"error":"test3"},{"error":"test4"}]}`,
 	}, {
 		&testStructJoined{msg: "test1", cause: testErr, parents: []error{&testStructJoined{msg: "test3"}, &testStructJoined{msg: "test4"}}},

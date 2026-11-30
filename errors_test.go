@@ -680,7 +680,10 @@ func TestMarshalerError(t *testing.T) {
 	require.ErrorAs(t, err, &stackTrace)
 
 	assert.Equal(t, "testStructJSON.MarshalJSON\n", fmt.Sprintf("%n", errors.StackFormatter{stackTrace.StackTrace()[0:1]}))
-	assert.Regexp(t, "^json: error calling MarshalJSON for type errors_test.testStructJSON: error\n"+
+	// In Go 1.27 encoding/json is backed by encoding/json/v2, which renders the type in the
+	// json.MarshalerError message with a pointer prefix, so the type name is matched loosely
+	// and the exact message is taken from the error itself.
+	assert.Regexp(t, "^json: error calling MarshalJSON for type \\*?errors_test.testStructJSON: error\n"+
 		"foo=bar\n"+
 		"gitlab.com/tozd/go/errors_test.testStructJSON.MarshalJSON\n"+
 		"\t.+/errors_test.go:\\d+\n"+
@@ -688,11 +691,11 @@ func TestMarshalerError(t *testing.T) {
 
 	data, err2 := json.Marshal(errors.Formatter{Error: err})
 	require.NoError(t, err2)
-	jsonEqual(t, `{"error":"json: error calling MarshalJSON for type errors_test.testStructJSON: error","foo":"bar","stack":[]}`, string(data))
+	jsonEqual(t, `{"error":"`+err.Error()+`","foo":"bar","stack":[]}`, string(data))
 
 	errWithStack := errors.WithStack(err)
 	assert.Equal(t, "testStructJSON.MarshalJSON\n", fmt.Sprintf("%n", errors.StackFormatter{errWithStack.StackTrace()[0:1]}))
-	assert.Regexp(t, "^json: error calling MarshalJSON for type errors_test.testStructJSON: error\n"+
+	assert.Regexp(t, "^json: error calling MarshalJSON for type \\*?errors_test.testStructJSON: error\n"+
 		"foo=bar\n"+
 		"gitlab.com/tozd/go/errors_test.testStructJSON.MarshalJSON\n"+
 		"\t.+/errors_test.go:\\d+\n"+
@@ -700,7 +703,7 @@ func TestMarshalerError(t *testing.T) {
 
 	data, err2 = json.Marshal(errWithStack)
 	require.NoError(t, err2)
-	jsonEqual(t, `{"error":"json: error calling MarshalJSON for type errors_test.testStructJSON: error","foo":"bar","stack":[]}`, string(data))
+	jsonEqual(t, `{"error":"`+errWithStack.Error()+`","foo":"bar","stack":[]}`, string(data))
 }
 
 func getTestNewError() errors.E {

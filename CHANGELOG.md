@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Support up to Go 1.27.
+
+### Changed
+
+- Optional fields of exported structs are annotated with the `//exhaustruct:optional` comment directive
+  instead of the `exhaustruct:"optional"` struct tag, which exhaustruct v5 no longer supports.
+
 ## [0.11.1] - 2026-03-16
 
 ### Fixed

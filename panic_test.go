@@ -23,7 +23,7 @@ func TestPanic(t *testing.T) {
 	cmd.Stderr = output
 	// We have to make a process group and send signals to the whole group.
 	// See: https://github.com/golang/go/issues/40467
-	cmd.SysProcAttr = &syscall.SysProcAttr{ //nolint:exhaustruct
+	cmd.SysProcAttr = &syscall.SysProcAttr{ //nolint:exhaustruct_v5
 		Setpgid: true,
 	}
 

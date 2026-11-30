@@ -25,7 +25,7 @@ fmt-ci: fmt
 	git diff --exit-code --color=always
 
 upgrade:
-	go run github.com/icholy/gomajor@v0.13.2 get all
+	go run github.com/icholy/gomajor@v0.15.0 get all
 	go mod tidy
 
 clean:

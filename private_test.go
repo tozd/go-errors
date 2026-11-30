@@ -25,7 +25,7 @@ type structParentError struct {
 	structError
 }
 
-type structWithMarshalerError struct{}
+type structWithMarshalerError struct{} //nolint:recvcheck
 
 func (s structWithMarshalerError) MarshalJSON() ([]byte, error) {
 	return []byte(`{"error":"test"}`), nil

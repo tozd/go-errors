@@ -366,7 +366,7 @@ func Errorf(format string, args ...interface{}) E {
 
 // fundamentalError is an error that has a message and a stack,
 // but does not wrap another error.
-type fundamentalError struct {
+type fundamentalError struct { //nolint:recvcheck
 	msg       string
 	stack     []uintptr
 	details   map[string]interface{}
@@ -403,7 +403,7 @@ func (e *fundamentalError) Details() map[string]interface{} {
 }
 
 // msgError wraps another error and has its own stack and msg.
-type msgError struct {
+type msgError struct { //nolint:recvcheck
 	err       error
 	msg       string
 	stack     []uintptr
@@ -446,7 +446,7 @@ func (e *msgError) Details() map[string]interface{} {
 
 // msgJoinedError wraps multiple errors
 // and has its own stack and msg.
-type msgJoinedError struct {
+type msgJoinedError struct { //nolint:recvcheck
 	errs      []error
 	msg       string
 	stack     []uintptr
@@ -539,7 +539,7 @@ func WithStack(err error) E {
 
 // noMsgError wraps another error and has its
 // own stack and but does not have its own msg.
-type noMsgError struct {
+type noMsgError struct { //nolint:recvcheck
 	err       error
 	stack     []uintptr
 	details   map[string]interface{}
@@ -632,7 +632,7 @@ func Wrapf(err error, format string, args ...interface{}) E {
 
 // causeError records another error as a causeError
 // and has its own stack and msg.
-type causeError struct {
+type causeError struct { //nolint:recvcheck
 	err       error
 	msg       string
 	stack     []uintptr
@@ -995,7 +995,7 @@ func Join(errs ...error) E {
 }
 
 // wrapError joins two errors (err and with), making err the cause of with.
-type wrapError struct {
+type wrapError struct { //nolint:recvcheck
 	err       error
 	with      error
 	stack     []uintptr

@@ -33,7 +33,7 @@ type poser struct {
 	f   func(error) bool
 }
 
-var poserPathErr = &fs.PathError{Op: "poser"} //nolint:errname,exhaustruct,gochecknoglobals
+var poserPathErr = &fs.PathError{Op: "poser"} //nolint:errname,exhaustruct_v5,gochecknoglobals,goconst
 
 func (p *poser) Error() string     { return p.msg }
 func (p *poser) Is(err error) bool { return p.f(err) }
@@ -79,7 +79,7 @@ func TestAsType(t *testing.T) {
 		false,
 	)
 	testAsType(t,
-		&poser{"error", nil},
+		&poser{"error", nil}, //nolint:goconst
 		errorT{"poser"},
 		true,
 	)
